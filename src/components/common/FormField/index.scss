@@ -1,0 +1,79 @@
+@import '../../../styles/variables.scss';
+
+.form-field {
+  margin-bottom: $spacing-md;
+
+  &__label {
+    font-size: $font-size-md;
+    color: $text-color;
+    display: flex;
+    align-items: center;
+  }
+
+  &__required {
+    color: $error-color;
+    margin-right: 4rpx;
+  }
+
+  &__input {
+    text-align: right;
+    font-size: $font-size-md;
+  }
+
+  &__value {
+    font-size: $font-size-md;
+    color: $text-color;
+    text-align: right;
+  }
+
+  &__placeholder {
+    color: $text-color-placeholder;
+  }
+
+  &__extra {
+    margin-left: 8rpx;
+    color: $text-color-secondary;
+  }
+
+  &__error {
+    padding: 8rpx 32rpx;
+    color: $error-color;
+    font-size: $font-size-sm;
+    line-height: 1.4;
+  }
+
+  &--error {
+    .nut-cell {
+      border-color: $error-color;
+    }
+
+    .form-field__input {
+      color: $error-color;
+    }
+  }
+
+  &--disabled {
+    opacity: 0.6;
+
+    .form-field__label,
+    .form-field__value {
+      color: $text-color-disabled;
+    }
+  }
+
+  &--readonly {
+    .form-field__input {
+      color: $text-color-secondary;
+    }
+  }
+
+  &--clickable {
+    .nut-cell {
+      cursor: pointer;
+
+      &:active {
+        background-color: $bg-color-secondary;
+      }
+    }
+  }
+}

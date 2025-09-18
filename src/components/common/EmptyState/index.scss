@@ -1,0 +1,48 @@
+@import '../../../styles/variables.scss';
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl 0;
+  min-height: 400rpx;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    color: $text-color;
+    font-weight: $font-weight-medium;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: $text-color-secondary;
+    line-height: 1.5;
+    max-width: 500rpx;
+  }
+
+  &__action {
+    margin-top: $spacing-lg;
+  }
+
+  // 不同类型的样式
+  &--error {
+    .empty-state__title {
+      color: $error-color;
+    }
+  }
+
+  &--network {
+    .empty-state__title {
+      color: $warning-color;
+    }
+  }
+}

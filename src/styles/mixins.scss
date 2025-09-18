@@ -1,0 +1,202 @@
+@import './variables.scss';
+
+// Flex 布局
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// 文本截断
+@mixin ellipsis($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// 清除浮动
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+// 1px 边框
+@mixin hairline($position: bottom, $color: $border-color) {
+  position: relative;
+
+  @if $position == top {
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: $color;
+      transform: scaleY(0.5);
+      transform-origin: 0 0;
+    }
+  } @else if $position == bottom {
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: $color;
+      transform: scaleY(0.5);
+      transform-origin: 0 100%;
+    }
+  } @else if $position == left {
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: $color;
+      transform: scaleX(0.5);
+      transform-origin: 0 0;
+    }
+  } @else if $position == right {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: $color;
+      transform: scaleX(0.5);
+      transform-origin: 100% 0;
+    }
+  } @else if $position == all {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      border: 1px solid $color;
+      border-radius: inherit;
+      transform: scale(0.5);
+      transform-origin: 0 0;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+  }
+}
+
+// 按钮样式
+@mixin button-variant($bg-color, $text-color: #fff) {
+  color: $text-color;
+  background-color: $bg-color;
+  border: 1px solid $bg-color;
+
+  &:active {
+    background-color: darken($bg-color, 10%);
+    border-color: darken($bg-color, 10%);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// 卡片样式
+@mixin card($padding: $spacing-md, $radius: $radius-md) {
+  padding: $padding;
+  background-color: $bg-color;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+}
+
+// 遮罩层
+@mixin overlay($z-index: $z-index-modal-backdrop) {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: $z-index;
+  background-color: $bg-color-overlay;
+}
+
+// 安全区域
+@mixin safe-area-bottom($padding: $spacing-md) {
+  padding-bottom: $padding;
+  padding-bottom: calc(#{$padding} + env(safe-area-inset-bottom));
+}
+
+// 渐变背景
+@mixin gradient-bg($start-color, $end-color, $direction: to bottom) {
+  background: linear-gradient($direction, $start-color, $end-color);
+}
+
+// 动画
+@mixin transition($property: all, $duration: $duration-base, $easing: $ease-in-out) {
+  transition: $property $duration $easing;
+}
+
+// 响应式
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'xs' {
+    @media (max-width: $screen-xs) {
+      @content;
+    }
+  } @else if $breakpoint == 'sm' {
+    @media (min-width: $screen-sm) {
+      @content;
+    }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $screen-md) {
+      @content;
+    }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $screen-lg) {
+      @content;
+    }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $screen-xl) {
+      @content;
+    }
+  }
+}

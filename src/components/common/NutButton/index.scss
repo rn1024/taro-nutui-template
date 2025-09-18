@@ -1,0 +1,33 @@
+@import '../../../styles/variables.scss';
+
+.nut-button-wrapper {
+  display: inline-block;
+
+  &--block {
+    display: block;
+    width: 100%;
+
+    .nut-button {
+      width: 100%;
+    }
+  }
+
+  .nut-button-loading {
+    display: inline-block;
+    margin-right: 8rpx;
+    animation: rotate 1s linear infinite;
+  }
+
+  .nut-button-loading-text {
+    margin-left: 8rpx;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

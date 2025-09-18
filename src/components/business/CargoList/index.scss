@@ -1,0 +1,41 @@
+@import '../../../styles/variables.scss';
+@import '../../../styles/mixins.scss';
+
+.cargo-list {
+  min-height: 100vh;
+  background-color: $bg-color-secondary;
+
+  &__container {
+    min-height: 100vh;
+  }
+
+  &__content {
+    padding: $spacing-md;
+  }
+
+  &__item {
+    padding: 0 $spacing-md;
+  }
+
+  &__loading-more,
+  &__no-more {
+    @include flex-center();
+    padding: $spacing-lg;
+    font-size: $font-size-sm;
+    color: $text-color-tertiary;
+  }
+
+  &--loading {
+    padding: $spacing-md;
+
+    .nut-skeleton {
+      margin-bottom: $spacing-md;
+    }
+  }
+
+  &--error,
+  &--empty {
+    @include flex-center();
+    min-height: 100vh;
+  }
+}

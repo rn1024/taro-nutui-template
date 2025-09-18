@@ -1,0 +1,94 @@
+// NutUI 主题配置
+// 覆盖 NutUI 默认变量，自定义主题
+
+// 品牌色
+$nutui-brand-color: #1890ff !default; // 主色调
+$nutui-brand-color-start: lighten($nutui-brand-color, 10%) !default; // 渐变起始色
+$nutui-brand-color-end: darken($nutui-brand-color, 10%) !default; // 渐变结束色
+
+// 主题色
+$nutui-color-primary: #1890ff !default;
+$nutui-color-primary-disabled: lighten($nutui-color-primary, 20%) !default;
+$nutui-color-primary-text: #1890ff !default;
+
+// 辅助色
+$nutui-color-info: #1890ff !default;
+$nutui-color-success: #52c41a !default;
+$nutui-color-danger: #f5222d !default;
+$nutui-color-warning: #faad14 !default;
+
+// 中性色
+$nutui-color-title: #333333 !default;
+$nutui-color-text: #666666 !default;
+$nutui-color-text-disabled: #cccccc !default;
+$nutui-color-text-secondary: #999999 !default;
+$nutui-color-background: #f5f5f5 !default;
+
+// 边框色
+$nutui-color-border: #e8e8e8 !default;
+
+// 字体大小
+$nutui-font-size-xs: 20rpx !default;
+$nutui-font-size-sm: 24rpx !default;
+$nutui-font-size-base: 28rpx !default;
+$nutui-font-size-md: 32rpx !default;
+$nutui-font-size-lg: 36rpx !default;
+$nutui-font-size-xl: 40rpx !default;
+
+// 间距
+$nutui-padding-xs: 8rpx !default;
+$nutui-padding-sm: 16rpx !default;
+$nutui-padding-base: 24rpx !default;
+$nutui-padding-md: 32rpx !default;
+$nutui-padding-lg: 48rpx !default;
+
+// 圆角
+$nutui-radius-xs: 4rpx !default;
+$nutui-radius-sm: 8rpx !default;
+$nutui-radius-md: 16rpx !default;
+$nutui-radius-lg: 24rpx !default;
+$nutui-radius-round: 9999rpx !default;
+
+// Button 组件
+$nutui-button-height: 88rpx !default;
+$nutui-button-height-small: 64rpx !default;
+$nutui-button-height-large: 96rpx !default;
+$nutui-button-font-size: 32rpx !default;
+$nutui-button-border-radius: 8rpx !default;
+
+// Cell 组件
+$nutui-cell-height: 104rpx !default;
+$nutui-cell-padding: 26rpx 32rpx !default;
+$nutui-cell-font-size: 32rpx !default;
+$nutui-cell-title-color: $nutui-color-title !default;
+$nutui-cell-desc-color: $nutui-color-text-secondary !default;
+
+// Input 组件
+$nutui-input-height: 88rpx !default;
+$nutui-input-font-size: 32rpx !default;
+$nutui-input-padding: 20rpx 32rpx !default;
+$nutui-input-border-radius: 8rpx !default;
+
+// Popup 组件
+$nutui-popup-border-radius: 24rpx !default;
+$nutui-popup-bg-color: #ffffff !default;
+
+// Toast 组件
+$nutui-toast-font-size: 28rpx !default;
+$nutui-toast-bg-color: rgba(0, 0, 0, 0.8) !default;
+$nutui-toast-color: #ffffff !default;
+$nutui-toast-border-radius: 16rpx !default;
+
+// Tabbar 组件
+$nutui-tabbar-height: 100rpx !default;
+$nutui-tabbar-font-size: 20rpx !default;
+$nutui-tabbar-active-color: $nutui-color-primary !default;
+$nutui-tabbar-unactive-color: $nutui-color-text-secondary !default;
+
+// 导出变量供其他样式文件使用
+:export {
+  primaryColor: $nutui-color-primary;
+  successColor: $nutui-color-success;
+  warningColor: $nutui-color-warning;
+  dangerColor: $nutui-color-danger;
+}
